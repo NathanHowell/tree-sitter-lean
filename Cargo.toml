@@ -13,7 +13,14 @@ build = "build.rs"
 include = ["build.rs", "src/*", "grammar.js", "grammar/*", "tree-sitter.json"]
 
 [dependencies]
-tree-sitter = "0.25"
+# Bind through the version-agnostic `tree-sitter-language` shim instead of
+# the `tree-sitter` core crate. The core crate carries `links = "tree-sitter"`,
+# which permits only one copy per dependency graph and so prevents this
+# grammar from coexisting with any other `tree-sitter` runtime version.
+tree-sitter-language = "0.1"
 
 [build-dependencies]
 cc = "1.0"
+
+[dev-dependencies]
+tree-sitter = "0.25"
